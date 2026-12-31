@@ -100,7 +100,9 @@ Rules: one red action per view, 6px corners, no shadows or gradients, and motion
 
 ### 3. Enterprise SEO & Social Graph (CWV-Optimized)
 - Complete JSON-LD Structured Data (`schema.org/AutoRepair`) for enhanced Google Rich Snippets.
-- Canonical URLs, dynamically generated `sitemap.xml`, and strict `robots.txt` configuration.
+- Canonical URLs, and generated `sitemap.xml` (with language alternates) and `robots.txt`.
+- Every page calls `buildMetadata()` in `lib/seo/metadata.ts` from its own `generateMetadata`, which sets the title, description, canonical, Open Graph and Twitter tags. The site address is set once, in `lib/seo/constants.ts`.
+- Share images are `public/og/{fr,en,ar}.jpg` (1200×630). Rename the file when the picture changes, because social networks cache images by address.
 - OpenGraph and Twitter Cards metadata pre-configured with multi-lingual fallbacks.
 
 ### 4. Interactive & Accessible UI System

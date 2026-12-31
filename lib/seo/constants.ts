@@ -10,21 +10,9 @@ export const SUPPORTED_LOCALES = ["fr", "en", "ar"] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
-export const OG_IMAGE_PATH = "/og-image.jpg";
-
-export const OG_IMAGE_TYPE = "image/jpeg";
-
-export const OG_IMAGE_WIDTH = 1200;
-
-export const OG_IMAGE_HEIGHT = 630;
-
-export const OG_IMAGE_ALT =
-  "Mallouka Motors | Imported Engines & Automotive Spare Parts in Tunisia";
-
-export const OG_COUNTRY_NAME = "Tunisia";
-
-export const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
+/** Facebook only accepts locales from its own list, which has no Tunisian variant. */
+export const OG_LOCALES: Record<SupportedLocale, string> = {
   fr: "fr_FR",
   en: "en_US",
-  ar: "ar_TN",
+  ar: "ar_AR",
 };

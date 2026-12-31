@@ -1,80 +1,84 @@
 import type { Metadata } from "next";
-
+import { getTranslations } from "next-intl/server";
 import {
   DEFAULT_LOCALE,
+  OG_LOCALES,
+  SITE_NAME,
   SITE_URL,
   SUPPORTED_LOCALES,
   type SupportedLocale,
 } from "./constants";
-import { buildOgImage, createOpenGraph } from "./open-graph";
 
-type OpenGraph = NonNullable<Metadata["openGraph"]>;
-type Twitter = NonNullable<Metadata["twitter"]>;
-
-export type BuildMetadataOptions = {
+type PageMetadata = {
+  locale: string;
   title: string;
   description: string;
-  keywords?: string | string[];
-  locale?: SupportedLocale;
+  /** Path after the locale, such as "/offline". Leave it out for the home page. */
   path?: string;
-  openGraph?: Partial<OpenGraph>;
-  twitter?: Partial<Twitter>;
-  robots?: Metadata["robots"];
+  keywords?: string;
+  /** False keeps the page out of search results. It can still be shared. */
+  index?: boolean;
 };
 
-export function buildMetadata(options: BuildMetadataOptions): Metadata {
-  const {
-    title,
-    description,
-    keywords,
-    locale = DEFAULT_LOCALE,
-    path = "",
-    openGraph,
-    twitter,
-    robots,
-  } = options;
+export const localeUrl = (locale: string, path = "") => `${SITE_URL}/${locale}${path}`;
 
-  const canonical = `${SITE_URL}/${locale}${path}`;
-  const languages = Object.fromEntries(
-    SUPPORTED_LOCALES.map((lang) => [
-      lang,
-      `${SITE_URL}/${lang}${path}`,
-    ])
-  ) as Record<SupportedLocale, string>;
-  const defaultUrl = `${SITE_URL}/${DEFAULT_LOCALE}${path}`;
+export const shareImageUrl = (locale: string) => `${SITE_URL}/og/${locale}.jpg`;
+
+/** The same page in every language, with French for visitors who match none. */
+export const languageAlternates = (path = "") => ({
+  ...Object.fromEntries(SUPPORTED_LOCALES.map((locale) => [locale, localeUrl(locale, path)])),
+  "x-default": localeUrl(DEFAULT_LOCALE, path),
+});
+
+/**
+ * Search, Open Graph and Twitter metadata for one page. Next.js replaces the
+ * nested objects instead of merging them, so each page has to send the full set.
+ */
+export async function buildMetadata({
+  locale: requestedLocale,
+  title,
+  description,
+  path,
+  keywords,
+  index = true,
+}: PageMetadata): Promise<Metadata> {
+  const locale =
+    SUPPORTED_LOCALES.find((supported) => supported === requestedLocale) ?? DEFAULT_LOCALE;
+  const t = await getTranslations({ locale, namespace: "metadata" });
+  const url = localeUrl(locale, path);
+  const image = {
+    url: shareImageUrl(locale),
+    type: "image/jpeg",
+    width: 1200,
+    height: 630,
+    alt: t("imageAlt"),
+  };
 
   return {
-    metadataBase: new URL(SITE_URL),
     title,
     description,
     keywords,
-    manifest: "/manifest.json",
-    icons: {
-      icon: [
-        { url: "/favicon.ico", sizes: "48x48" },
-        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-        { url: "/icon.png", sizes: "512x512", type: "image/png" },
-      ],
-      apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
-    },
-    alternates: {
-      canonical,
-      languages: { ...languages, "x-default": defaultUrl },
-    },
+    alternates: index ? { canonical: url, languages: languageAlternates(path) } : undefined,
+    robots: index
+      ? { index: true, follow: true, "max-image-preview": "large" }
+      : { index: false, follow: true },
     openGraph: {
-      ...createOpenGraph({ title, description, locale, url: canonical }),
-      ...openGraph,
+      type: "website",
+      siteName: SITE_NAME,
+      title,
+      description,
+      url,
+      locale: OG_LOCALES[locale],
+      alternateLocale: SUPPORTED_LOCALES.filter((other) => other !== locale).map(
+        (other: SupportedLocale) => OG_LOCALES[other]
+      ),
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [buildOgImage()],
-      ...twitter,
-    },
-    robots: robots ?? {
-      index: true,
-      follow: true,
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }

@@ -1,14 +1,28 @@
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MessageCircle, Phone } from "lucide-react";
 import { RetryButton } from "@/components/ui/retry-button";
 import { StatusPage } from "@/components/ui/status-page";
 import { companyData } from "@/data/company";
 import { telHref, whatsappUrl } from "@/lib/contact";
+import { SITE_NAME } from "@/lib/seo/constants";
+import { buildMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = { robots: { index: false } };
+type Props = { params: Promise<{ locale: string }> };
 
-export default async function OfflinePage({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "offline" });
+
+  return buildMetadata({
+    locale,
+    path: "/offline",
+    title: `${t("title")} | ${SITE_NAME}`,
+    description: t("subtitle"),
+    index: false,
+  });
+}
+
+export default async function OfflinePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("offline");
