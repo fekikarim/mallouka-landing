@@ -28,12 +28,24 @@ const contentSecurityPolicy = [
 const nextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: __dirname,
+  // The language is the first folder, so no shared layout can hold the 404 page.
+  // app/not-found.tsx would also be embedded in every page and stop prerendering.
+  experimental: { globalNotFound: true },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75],
     deviceSizes: [360, 480, 640, 720, 828, 1080, 1280, 1600],
     imageSizes: [160, 240, 320],
     minimumCacheTTL: 31536000,
+  },
+  // The middleware skips addresses with a dot, so "/old.html" would be read as a
+  // language. This runs after real files are matched and leads to the 404 page.
+  async rewrites() {
+    return {
+      afterFiles: [
+        { source: "/:path((?!_next/|(?:fr|en|ar)(?:/|$)).+)", destination: "/fr/unknown/address" },
+      ],
+    };
   },
   async headers() {
     return [

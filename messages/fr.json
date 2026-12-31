@@ -257,8 +257,29 @@
   },
   "notFound": {
     "title": "Page introuvable",
-    "description": "La page que vous recherchez a peut-être été supprimée, renommée, ou est temporairement indisponible.",
-    "backHome": "Retour à l’accueil"
+    "heading": "Cette page n’est pas en stock",
+    "description": "Erreur 404 : l’adresse est incorrecte ou la page a été retirée. Le reste du magasin est ouvert.",
+    "backHome": "Retour à l’accueil",
+    "spin": "Faire tourner le disque de frein",
+    "waysOut": "Où aller maintenant ?",
+    "links": {
+      "request": {
+        "label": "Demander une pièce",
+        "text": "Moteur, boîte ou pièce"
+      },
+      "services": {
+        "label": "Services",
+        "text": "Magasin et atelier"
+      },
+      "gallery": {
+        "label": "Galerie",
+        "text": "Le stock en photos"
+      },
+      "contact": {
+        "label": "Contact",
+        "text": "Adresses et horaires"
+      }
+    }
   },
   "offline": {
     "title": "Mode Hors Ligne",

@@ -9,5 +9,6 @@ export default createMiddleware({
 
 export const config = {
   // Skip all paths that should not be internationalized
-  matcher: ['/((?!api|_next|.*\\..*).*)']
+  // Pages under a language always pass, so that their 404 is in that language
+  matcher: ['/((?!api|_next|.*\\..*).*)', '/(fr|en|ar)/:path*']
 };

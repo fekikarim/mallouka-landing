@@ -257,8 +257,29 @@
   },
   "notFound": {
     "title": "Page Not Found",
-    "description": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
-    "backHome": "Return to Homepage"
+    "heading": "This page is out of stock",
+    "description": "Error 404: the address is wrong or the page was removed. The rest of the shop is open.",
+    "backHome": "Return to Homepage",
+    "spin": "Spin the brake disc",
+    "waysOut": "Where to next?",
+    "links": {
+      "request": {
+        "label": "Request a part",
+        "text": "Engine, gearbox or part"
+      },
+      "services": {
+        "label": "Services",
+        "text": "Shop and workshop"
+      },
+      "gallery": {
+        "label": "Gallery",
+        "text": "The stock in photos"
+      },
+      "contact": {
+        "label": "Contact",
+        "text": "Addresses and hours"
+      }
+    }
   },
   "offline": {
     "title": "Offline Mode",
