@@ -1,161 +1,109 @@
-"use client";
-
-import React from "react";
-import { useTranslations } from "next-intl";
-import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
+import { Hours } from "@/components/ui/hours";
+import { Logo } from "@/components/ui/logo";
 import { TikTokIcon } from "@/components/ui/tiktok-icon";
 import { companyData } from "@/data/company";
+import { telHref } from "@/lib/contact";
 
+const socialLinks = [
+  { icon: Facebook, href: companyData.socialMedia.facebook, label: "Facebook" },
+  { icon: Instagram, href: companyData.socialMedia.instagram, label: "Instagram" },
+  { icon: TikTokIcon, href: companyData.socialMedia.tiktok, label: "TikTok" },
+  { icon: Linkedin, href: companyData.socialMedia.linkedin, label: "LinkedIn" },
+];
 
 export const Footer = () => {
   const t = useTranslations("footer");
+  const nav = useTranslations("nav");
+  const contact = useTranslations("contact");
+  const home = `/${useLocale()}`;
 
-  const quickLinks = [
-    { name: t("homeLink"), href: "#hero" },
-    { name: t("aboutLink"), href: "#about" },
-    { name: t("servicesLink"), href: "#services" },
-    { name: t("brandsLink"), href: "#brands" },
-    { name: t("contactLink"), href: "#contact" },
-  ];
-
-  const socialLinks = [
-    { icon: Facebook, href: companyData.socialMedia.facebook, label: "Facebook" },
-    { icon: Instagram, href: companyData.socialMedia.instagram, label: "Instagram" },
-    { icon: TikTokIcon, href: companyData.socialMedia.tiktok, label: "TikTok" },
-    { icon: Linkedin, href: companyData.socialMedia.linkedin, label: "LinkedIn" },
+  const links = [
+    { label: nav("brands"), href: `${home}#request` },
+    { label: nav("services"), href: `${home}#services` },
+    { label: nav("about"), href: `${home}#about` },
+    { label: nav("gallery"), href: `${home}#gallery` },
+    { label: nav("contact"), href: `${home}#contact` },
   ];
 
   return (
-    <footer className="bg-slate-950 relative overflow-hidden gradient-top-border">
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-600/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 py-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Company Info */}
-          <div className="space-y-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/logo/mallouka-motors-logo-transparent.svg"
-              alt="Mallouka Motors"
-              width={180}
-              height={64}
-              style={{ aspectRatio: "180 / 64" }}
-              loading="eager"
-              decoding="async"
-              className="h-14 w-auto object-contain drop-shadow-[0_0_12px_rgba(255,255,255,0.1)] transition-all duration-300 hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:brightness-110"
-            />
-            <p className="text-slate-400 text-sm leading-relaxed">
-              {t("aboutText")}
-            </p>
-            <div className="flex space-x-3">
-              {socialLinks.map((social) => (
+    <footer>
+      <div className="page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr_1.3fr] lg:py-20">
+        <div>
+          <Logo className="h-16" />
+          <p className="mt-4 max-w-xs text-muted">{t("aboutText")}</p>
+          <ul aria-label={t("followUs")} className="-ms-2.5 mt-4 flex gap-1">
+            {socialLinks.map(({ icon: Icon, href, label }) => (
+              <li key={label}>
                 <a
-                  key={social.label}
-                  href={social.href}
-                  className="w-10 h-10 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-center text-slate-400 hover:bg-primary-500/20 hover:border-primary-500/30 hover:text-primary-400 transition-all duration-300"
-                  aria-label={social.label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="grid h-11 w-11 place-items-center rounded text-navy hover:bg-plaster hover:text-stripe active:bg-line"
                 >
-                  <social.icon className="w-5 h-5" />
+                  <Icon className="h-5 w-5" aria-hidden />
                 </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-semibold text-white mb-6">
-              {t("quickLinks")}
-            </h3>
-            <ul className="space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-slate-400 hover:text-primary-400 transition-colors text-sm flex items-center gap-2 group"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-700 group-hover:bg-primary-400 transition-colors" />
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-lg font-semibold text-white mb-6">
-              {t("contact")}
-            </h3>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4 text-primary-400" />
-                </div>
-                <span className="text-slate-400 text-sm leading-relaxed">
-                  {companyData.branches[0].address}
-                </span>
               </li>
-              <li className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary-500/10 flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-4 h-4 text-primary-400" />
-                </div>
-                <span className="text-slate-400 text-sm">
-                  {companyData.phone}
-                </span>
-              </li>
-              <li className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary-500/10 flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-4 h-4 text-primary-400" />
-                </div>
-                <span className="text-slate-400 text-sm">
-                  {companyData.email}
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company Hours */}
-          <div>
-            <h3 className="text-lg font-semibold text-white mb-6">
-              {t("hours")}
-            </h3>
-            <div className="space-y-3">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-400">{t("weekdays")}</span>
-                <span className="text-slate-300 font-medium">8:30 - 17:30</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-400">{t("saturday")}</span>
-                <span className="text-slate-300 font-medium">8:30 - 15:30</span>
-              </div>
-            </div>
-          </div>
+            ))}
+          </ul>
         </div>
 
-        {/* Copyright */}
-        <div className="border-t border-slate-800/50 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="text-slate-500 text-sm">
-              &copy; {new Date().getFullYear()} {companyData.name}. {t("rights")}
-            </p>
-            <p className="text-slate-600 text-xs">
-              {companyData.formerName}
-            </p>
-          </div>
+        <div>
+          <h2 className="font-bold text-navy">{t("links")}</h2>
+          <ul className="mt-2">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="inline-flex min-h-11 min-w-11 items-center text-muted underline-offset-4 hover:text-paint hover:underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <div className="mt-8 pt-6 border-t border-slate-800/30 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <span className="text-slate-500 text-sm">{t("developedBy")}</span>
+        <div>
+          <h2 className="font-bold text-navy">{t("contact")}</h2>
+          <p className="mt-2">
+            <a href={telHref(companyData.phone)} className="link" dir="ltr">
+              {companyData.phone}
+            </a>
+          </p>
+          <p>
+            <a href={`mailto:${companyData.email}`} className="link break-all">
+              {companyData.email}
+            </a>
+          </p>
+          <address className="mt-2 not-italic text-muted">{companyData.shop.address}</address>
+        </div>
+
+        <div>
+          <h2 className="font-bold text-navy">{contact("hours")}</h2>
+          <Hours className="mt-4" />
+        </div>
+      </div>
+
+      <div className="stripe" aria-hidden />
+      <div className="on-paint bg-paint text-white">
+        <div className="page flex flex-col gap-x-8 py-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {companyData.name}, {companyData.formerName}. {t("rights")}
+          </p>
+          <p>
+            {t("developedBy")}{" "}
             <a
               href={companyData.developer.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/60 border border-slate-700/50 text-sm font-medium text-slate-300 hover:text-primary-300 hover:border-primary-500/40 hover:bg-slate-800 hover:shadow-glow-sm transition-all duration-300"
-              aria-label={`${companyData.developer.name} - LinkedIn`}
+              className="inline-flex min-h-11 items-center font-bold underline underline-offset-4 hover:no-underline"
             >
-              <Linkedin className="w-4 h-4 text-primary-400 group-hover:scale-110 transition-transform duration-300" />
               {companyData.developer.name}
             </a>
-          </div>
+          </p>
         </div>
       </div>
     </footer>

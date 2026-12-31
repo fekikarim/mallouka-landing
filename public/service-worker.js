@@ -1,9 +1,9 @@
 /**
- * Mallouka Motors — Production PWA Service Worker (v3)
+ * Mallouka Motors — Production PWA Service Worker (v4)
  * Comprehensive Offline Support, Multi-Tier Caching & Safe Fallbacks
  */
 
-const CACHE_VERSION = "mallouka-v3";
+const CACHE_VERSION = "mallouka-v4";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const IMAGES_CACHE = `${CACHE_VERSION}-images`;
@@ -17,87 +17,28 @@ const PRECACHE_ASSETS = [
   "/icon.png",
   "/icon-192.png",
   "/favicon.ico",
-  "/assets/logo/mallouka-motors-logo-transparent.svg",
+  "/assets/logo/mallouka-motors-logo-cropped.webp",
 ];
 
 // Offline HTML fallback for navigation when completely offline
 const OFFLINE_HTML = `
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mallouka Motors — Mode Hors Ligne</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #020617;
-      color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      text-align: center;
-    }
-    .card {
-      max-width: 480px;
-      width: 100%;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 1.5rem;
-      padding: 2.5rem 2rem;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-      backdrop-filter: blur(16px);
-    }
-    .icon {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 1.5rem;
-      background: rgba(71, 167, 227, 0.12);
-      border: 1px solid rgba(71, 167, 227, 0.3);
-      border-radius: 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #47a7e3;
-    }
-    h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.75rem; color: #fff; }
-    p { color: #94a3b8; font-size: 0.975rem; line-height: 1.6; margin-bottom: 1.75rem; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      width: 100%;
-      padding: 0.875rem 1.5rem;
-      background: linear-gradient(135deg, #2d96da, #47a7e3);
-      color: #fff;
-      font-weight: 600;
-      border-radius: 0.875rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      font-size: 1rem;
-      box-shadow: 0 0 20px rgba(71, 167, 227, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(71, 167, 227, 0.55); }
-    .contacts {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .contact-link {
-      color: #47a7e3;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
+    body { background: #fff; color: #0a1733; font: 1rem/1.6 system-ui, sans-serif; min-height: 100vh; border-bottom: 5rem solid #1550b0; padding: 4rem 1.5rem; }
+    .card { max-width: 32rem; margin: 0 auto; border-top: 10px solid #d5071a; padding-top: 2rem; }
+    .icon { color: #001c54; margin-bottom: 1rem; }
+    h1 { font-size: 1.75rem; line-height: 1.2; color: #001c54; margin-bottom: 0.75rem; }
+    p { color: #475672; margin-bottom: 1.75rem; }
+    .btn { min-height: 3rem; padding: 0.75rem 1.5rem; background: #d5071a; color: #fff; font: inherit; font-weight: 700; border: 0; border-radius: 6px; cursor: pointer; }
+    .btn:hover { background: #ad0414; }
+    .contacts { margin-top: 2rem; display: grid; gap: 0.25rem; }
+    .contact-link { color: #1550b0; font-weight: 600; min-height: 2.75rem; display: inline-flex; align-items: center; }
   </style>
 </head>
 <body>
@@ -117,9 +58,9 @@ const OFFLINE_HTML = `
     <p>Aucune connexion Internet détectée. Mallouka Motors reste joignable directement par téléphone ou WhatsApp.</p>
     <button class="btn" onclick="window.location.reload()">Réessayer la connexion</button>
     <div class="contacts">
-      <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700;">Assistance d'urgence</span>
-      <a class="contact-link" href="tel:+21624270888">📞 Atelier & Service : +216 24 270 888</a>
-      <a class="contact-link" href="tel:+21644511011">📞 Moteurs & Pièces : +216 44 511 011</a>
+      <span>Assistance d'urgence</span>
+      <a class="contact-link" href="tel:+21624270888">Atelier & Service : +216 24 270 888</a>
+      <a class="contact-link" href="tel:+21644511011">Moteurs & Pièces : +216 44 511 011</a>
     </div>
   </div>
 </body>
@@ -132,9 +73,7 @@ self.addEventListener("install", (event) => {
     caches
       .open(STATIC_CACHE)
       .then((cache) => {
-        return cache.addAll(PRECACHE_ASSETS).catch((err) => {
-          console.warn("[SW] Precache non-critical warning:", err);
-        });
+        return cache.addAll(PRECACHE_ASSETS).catch(() => undefined);
       })
       .then(() => self.skipWaiting())
   );
@@ -149,7 +88,6 @@ self.addEventListener("activate", (event) => {
         return Promise.all(
           keys.map((key) => {
             if (!key.startsWith(CACHE_VERSION)) {
-              console.log("[SW] Deleting old cache:", key);
               return caches.delete(key);
             }
           })

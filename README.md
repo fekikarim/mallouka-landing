@@ -12,7 +12,7 @@
       <img src="https://img.shields.io/badge/Production-mallouka--motors.netlify.app-2d96da?style=for-the-badge&logo=netlify&logoColor=white" alt="Production Ready" />
     </a>
     <a href="https://nextjs.org" target="_blank">
-      <img src="https://img.shields.io/badge/Next.js-15.3.4-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
+      <img src="https://img.shields.io/badge/Next.js-15.5-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
     </a>
     <a href="https://react.dev" target="_blank">
       <img src="https://img.shields.io/badge/React-19.0.0-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
@@ -70,16 +70,19 @@ timeline
     Present : Unified Digital Identity : Official Mallouka Motors brand preserving full Allo Casse Auto heritage
 ```
 
-### Brand Architecture & Design Tokens
-The digital presence reflects the company's official corporate identity created specifically for this project:
+### Design Tokens
+The palette comes from the logo and from the paintwork on both premises: white wall, red stripe, blue base. Every token is a CSS variable in `app/globals.css`; `tailwind.config.ts` only gives them names.
 
-| Design Dimension | Specification | Usage Details |
+| Token | Value | Use |
 | :--- | :--- | :--- |
-| **Primary Hue** | `#2d96da` (Pantone Process Cyan tint) | Brand logo, active CTAs, glow orbs, focus rings, link hovers |
-| **Secondary Hue** | `#1e293b` (Deep Slate Navy) | Corporate backgrounds, typography contrast, footer surfaces |
-| **Accent Hue** | `#f59e0b` (Amber Gold) | Highlights, rating stars, badges, milestone badges |
-| **Logo Concept** | High-precision vector emblem | Combines mechanical cogwheel gear with automotive silhouette |
-| **Typography** | Dynamic system typography | High-readability sans-serif optimized for LTR and Arabic script |
+| `wall` / `plaster` | `#ffffff` / `#f2f5f9` | Page and alternate section backgrounds |
+| `navy` | `#001c54` | Headings, secondary buttons, the process section |
+| `paint` | `#1550b0` | Blue base, links, focus rings |
+| `stripe` | `#d5071a` | Primary button only, plus the painted stripe |
+| `ink` / `muted` | `#0a1733` / `#475672` | Body and secondary text |
+| Fonts | Archivo, Noto Kufi Arabic | Self-hosted through `next/font` |
+
+Rules: one red action per view, 6px corners, no shadows or gradients, and motion only through `transform` and `opacity` with a `prefers-reduced-motion` fallback.
 
 ---
 
@@ -88,11 +91,11 @@ The digital presence reflects the company's official corporate identity created 
 ### 1. Seamless Multi-Language Architecture (i18n & RTL)
 - Built on **`next-intl`** with zero-layout-shift routing (`/en`, `/fr`, `/ar`).
 - Full Bidirectional Support: Dynamically sets document attributes (`dir="rtl" lang="ar"`) ensuring natural right-to-left flow for Arabic users.
-- Clean language toggle switch in the sticky navigation bar preserving current page scroll coordinates.
+- Visible FR / EN / ع links in the sticky header.
 
 ### 2. High-Performance Media & Asset Delivery
 - Next.js Image Optimization utilizing modern **AVIF** and **WebP** formats with responsive srcSets.
-- Embedded local MP4 and MOV video showcases optimized with custom posters and lightweight controls.
+- Local 720p MP4 videos that load only when opened.
 - Dynamic lightbox modal for visual examination of imported engines, showroom floor, and mechanical equipment.
 
 ### 3. Enterprise SEO & Social Graph (CWV-Optimized)
@@ -101,10 +104,10 @@ The digital presence reflects the company's official corporate identity created 
 - OpenGraph and Twitter Cards metadata pre-configured with multi-lingual fallbacks.
 
 ### 4. Interactive & Accessible UI System
-- Smooth scroll-triggered reveal animations powered by **Framer Motion**.
-- Embla Carousel touch-enabled sliders for brand partnerships and automotive models.
-- Accessible form validation driven by **React Hook Form** + **Zod**.
-- Interactive Google Maps embed for both enterprise branches in La Marsa and Tunis.
+- Request form that turns make, model and need into a ready WhatsApp message. The site stores nothing.
+- Native `<dialog>`, `<details>` and radio inputs, so keyboard and screen readers work without extra libraries.
+- Google Maps loads only when a visitor asks for it.
+- Content Security Policy and other security headers in `next.config.js`.
 
 ---
 
@@ -113,12 +116,12 @@ The digital presence reflects the company's official corporate identity created 
 ```mermaid
 graph TD
     Client[Web Browser / Client] --> CDN[Netlify Global Edge CDN]
-    CDN --> NextApp[Next.js 15.3.4 App Router]
+    CDN --> NextApp[Next.js 15.5 App Router]
     
     subgraph Frontend Architecture
         NextApp --> I18n[next-intl Routing: en / fr / ar]
-        NextApp --> Sections[15 Corporate Modular Sections]
-        NextApp --> UI[Tailwind CSS + Framer Motion Components]
+        NextApp --> Sections[11 Page Sections]
+        NextApp --> UI[Tailwind CSS + CSS-only motion]
         NextApp --> SEO[Schema.org JSON-LD + OpenGraph Generator]
     end
 
@@ -130,14 +133,11 @@ graph TD
 
 | Layer | Technology | Version | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Core Framework** | [Next.js](https://nextjs.org/) (App Router) | `^15.3.4` | Server-side rendering, static site generation, routing |
+| **Core Framework** | [Next.js](https://nextjs.org/) (App Router) | `^15.5` | Server-side rendering, static site generation, routing |
 | **UI Library** | [React](https://react.dev/) | `^19.0.0` | Declarative component architecture |
 | **Type Safety** | [TypeScript](https://www.typescriptlang.org/) | `^5.3.0` | Strict static typing across components and data |
 | **Styling** | [Tailwind CSS](https://tailwindcss.com/) | `^3.4.0` | Utility-first responsive styling and design tokens |
-| **Motion** | [Framer Motion](https://www.framer.com/motion/) | `^11.0.0` | Orchestrated entrance animations and interaction states |
 | **Internationalization** | [next-intl](https://next-intl-docs.vercel.app/) | `^3.0.0` | Multi-language translation dictionaries & middleware |
-| **Form Handling** | [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) | `^7.50` / `^3.22` | Schema-based client form validation |
-| **Carousel Engine** | [Embla Carousel](https://www.embla-carousel.com/) | `^8.0.0` | Lightweight touch & mouse drag automotive brand slider |
 | **Icons** | [Lucide React](https://lucide.dev/) | `^0.468.0` | Crisp modern vector iconography |
 
 ---
@@ -146,93 +146,39 @@ graph TD
 
 ```
 mallouka-landing/
-├── animations/                 # Framer motion orchestration variants
-│   ├── scroll-reveal.tsx       # Reusable viewport scroll animation wrapper
-│   └── variants.ts             # Easing, staggered fades, and hover presets
-├── app/                        # Next.js App Router
-│   ├── [locale]/               # Dynamic localized route group
-│   │   ├── error.tsx           # Localized error boundary
-│   │   ├── layout.tsx          # Localized root layout (SEO metadata & Schema.org)
-│   │   ├── loading.tsx         # Skeleton loading states
-│   │   ├── not-found.tsx       # Localized 404 handler
-│   │   └── page.tsx            # Composition entry for all 15 sections
-│   ├── globals.css             # Tailwind layers, gradients, and custom scrollbars
-│   ├── i18n.ts                 # Request configuration for next-intl
-│   ├── layout.tsx              # Root fallback layout with language redirect
-│   └── sitemap.ts              # Dynamic XML sitemap generator
-├── components/                 # Reusable Atomic & Layout Components
-│   ├── layout/
-│   │   ├── navbar.tsx          # Responsive navbar with language switcher
-│   │   └── footer.tsx          # Corporate footer with branch details & credit
-│   └── ui/                     # UI components (Button, GlowCard, Modal, etc.)
-├── data/                       # Single-Source-Of-Truth TypeScript entities
-│   ├── brands.ts               # 25+ automotive OEM manufacturer data
-│   ├── company.ts              # Enterprise metadata, branches, contact points
-│   ├── faqs.ts                 # Categorized technical & purchasing FAQs
-│   ├── gallery.ts              # Showroom media records, tags, and posters
-│   ├── services.ts             # Engine import, diagnostics, and workshop services
-│   ├── statistics.ts           # Operational milestone numbers & metrics
-│   ├── team.ts                 # Executive leadership profiles
-│   ├── testimonials.ts         # Verified domestic & international customer reviews
-│   └── timeline.ts             # 2003 -> Present corporate historical records
-├── lib/                        # Core utilities & SEO builders
-│   ├── seo/                    # OpenGraph, metadata schemas, and canonical builders
-│   └── utils.ts                # Tailwind class merge (clsx + twMerge)
-├── messages/                   # Translation dictionaries
-│   ├── ar.json                 # Arabic localization (RTL)
-│   ├── en.json                 # English localization (LTR)
-│   └── fr.json                 # French localization (LTR)
-├── public/                     # Static production assets
-│   ├── assets/
-│   │   ├── car-models/         # OEM brand vector logos (BMW, Mercedes, Audi, etc.)
-│   │   ├── company/            # Showroom photography and MP4 video tours
-│   │   ├── logo/               # Vector SVG logo & Allo Casse Auto historical asset
-│   │   └── team/               # Executive leadership portraits
-│   ├── og-image.png            # 1200x630 Social Graph banner
-│   └── robots.txt              # Production web crawler directives
-├── sections/                   # 15 Self-Contained Landing Page Sections
-│   ├── hero.tsx                # Hero banner with primary CTAs
-│   ├── brands.tsx              # Infinite scrolling marquee of car manufacturers
-│   ├── statistics.tsx          # Animated number counters
-│   ├── about.tsx               # Enterprise vision, mission, and values
-│   ├── timeline.tsx            # Interactive historical timeline (2003-Present)
-│   ├── services.tsx            # Comprehensive breakdown of company capabilities
-│   ├── process.tsx             # 4-stage engine sourcing & import lifecycle
-│   ├── why-choose.tsx          # 8 core enterprise value propositions
-│   ├── workshop.tsx            # Dedicated mechanical workshop showcase
-│   ├── gallery.tsx             # Filterable photo & video showroom lightbox
-│   ├── testimonials.tsx        # International client reviews (Tunisia & France)
-│   ├── team.tsx                # Leadership presentation (Owner & GM)
-│   ├── faq.tsx                 # Searchable accordion FAQ
-│   ├── contact.tsx             # Direct inquiry form with validation
-│   └── maps.tsx                # Dual interactive Google Maps embeds
-├── middleware.ts               # Locale negotiation and redirect middleware
-├── next.config.js              # Image remote patterns, security headers & i18n
-├── tailwind.config.ts          # Custom color palettes, shadows, and animations
-└── tsconfig.json               # TypeScript strict compiler options
+├── app/
+│   ├── [locale]/           # Layout, page, error, not-found, offline, catch-all 404
+│   ├── fonts.ts            # Archivo and Noto Kufi Arabic
+│   ├── globals.css         # Design tokens and component classes
+│   └── sitemap.ts
+├── components/
+│   ├── layout/             # Header, mobile menu, language links, action bar, footer
+│   └── ui/                 # Request form, gallery, map, hours, logo, status page
+├── data/                   # Company, brands, gallery and team records
+├── lib/                    # Contact links, class names, SEO metadata
+├── messages/               # fr.json, en.json, ar.json (all page copy)
+├── public/                 # Images, videos, icons, service worker
+├── sections/               # One file per page section
+├── middleware.ts           # Locale detection
+├── next.config.js          # Security headers, image sizes, next-intl
+└── tailwind.config.ts      # Names for the CSS variables
 ```
 
 ---
 
-## 📑 Detailed Page Sections Breakdown
+## 📑 Project Sections
 
-The landing page features **15 meticulously crafted sections**:
-
-1. **Hero Section (`sections/hero.tsx`)**: High-impact banner introducing Mallouka Motors with immediate recognition of the historical Allo Casse Auto identity, direct WhatsApp CTA, and quote request button.
-2. **Brands Marquee (`sections/brands.tsx`)**: Infinite fluid animation displaying 25+ major automotive OEM brand marks (Mercedes-Benz, BMW, Audi, Volkswagen, Renault, Peugeot, Toyota, etc.).
-3. **Key Statistics (`sections/statistics.tsx`)**: Dynamic counting counters showcasing 20+ years of operation, 2,500+ engines imported, 10,000+ satisfied clients, and European supply routes.
-4. **Corporate About (`sections/about.tsx`)**: Articulates the company’s vision, founding principles, European sourcing standards, and core commitment to quality.
-5. **Interactive Timeline (`sections/timeline.tsx`)**: Chronological visual guide showing the transition from *Marsa Casse (2003)* $\rightarrow$ *Allo Casse Auto (2012)* $\rightarrow$ *Mallouka Motors (2020–Present)*.
-6. **Services Suite (`sections/services.tsx`)**: Detailed cards covering engine sales, manual/automatic gearboxes, electronic control modules (ECUs), and spare parts.
-7. **Importation Process (`sections/process.tsx`)**: 4-step transparency workflow: Sourcing in Europe $\rightarrow$ Technical Testing $\rightarrow$ Maritime Logistics $\rightarrow$ Warranty & Client Delivery.
-8. **Why Choose Us (`sections/why-choose.tsx`)**: Competitive advantages including guaranteed compression tests, genuine provenance, and warranty coverage.
-9. **Mechanical Workshop (`sections/workshop.tsx`)**: Presentation of the specialized mechanical mounting and maintenance workshop located in El Bahr, Tunis.
-10. **Multimedia Gallery (`sections/gallery.tsx`)**: Filterable media grid featuring interior showroom photography, exterior warehouse footage, and high-definition walkthrough videos.
-11. **Testimonials Carousel (`sections/testimonials.tsx`)**: Real verified reviews from long-time customers and business partners across Tunisia and France (Toulouse, Paris, Sfax, Tunis).
-12. **Executive Leadership (`sections/team.tsx`)**: Professional profiles of founder **Majdi Feki** and general manager **Rochdi Feki** with direct communication links.
-13. **Frequently Asked Questions (`sections/faq.tsx`)**: Interactive accordion covering engine warranties, delivery timelines, and compatibility checks.
-14. **Contact & Quote Form (`sections/contact.tsx`)**: Validated contact form paired with real-time telephone and WhatsApp quick-dial capabilities.
-15. **Branch Locations (`sections/maps.tsx`)**: Embedded Google Maps with pinpoints for both operational branches in La Marsa and Tunis.
+1. **Hero** (`hero.tsx`): offer, main actions, key figures
+2. **Request** (`request.tsx`): 29 makes and the WhatsApp message builder
+3. **Services** (`services.tsx`): shop and workshop
+4. **Process** (`process.tsx`): four steps, plus the custom order
+5. **Why choose us** (`why-choose.tsx`)
+6. **About** (`about.tsx`): history since 2003, mission, vision, values
+7. **Gallery** (`gallery.tsx`): photos and videos with filters
+8. **Testimonials** (`testimonials.tsx`)
+9. **Team** (`team.tsx`): direct call and WhatsApp links
+10. **FAQ** (`faq.tsx`)
+11. **Contact** (`contact.tsx`): both addresses, maps, opening hours
 
 ---
 

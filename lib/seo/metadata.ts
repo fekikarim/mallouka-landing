@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import {
-  APP_ICON_PATH,
   DEFAULT_LOCALE,
   SITE_URL,
   SUPPORTED_LOCALES,
@@ -18,7 +17,6 @@ export type BuildMetadataOptions = {
   keywords?: string | string[];
   locale?: SupportedLocale;
   path?: string;
-  icons?: Metadata["icons"];
   openGraph?: Partial<OpenGraph>;
   twitter?: Partial<Twitter>;
   robots?: Metadata["robots"];
@@ -31,7 +29,6 @@ export function buildMetadata(options: BuildMetadataOptions): Metadata {
     keywords,
     locale = DEFAULT_LOCALE,
     path = "",
-    icons = { icon: APP_ICON_PATH },
     openGraph,
     twitter,
     robots,
@@ -44,6 +41,7 @@ export function buildMetadata(options: BuildMetadataOptions): Metadata {
       `${SITE_URL}/${lang}${path}`,
     ])
   ) as Record<SupportedLocale, string>;
+  const defaultUrl = `${SITE_URL}/${DEFAULT_LOCALE}${path}`;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -61,7 +59,7 @@ export function buildMetadata(options: BuildMetadataOptions): Metadata {
     },
     alternates: {
       canonical,
-      languages,
+      languages: { ...languages, "x-default": defaultUrl },
     },
     openGraph: {
       ...createOpenGraph({ title, description, locale, url: canonical }),

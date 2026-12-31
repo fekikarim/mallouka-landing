@@ -10,9 +10,9 @@ export const SUPPORTED_LOCALES = ["fr", "en", "ar"] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
-export const OG_IMAGE_PATH = "/og-image.png";
+export const OG_IMAGE_PATH = "/og-image.jpg";
 
-export const OG_IMAGE_TYPE = "image/png";
+export const OG_IMAGE_TYPE = "image/jpeg";
 
 export const OG_IMAGE_WIDTH = 1200;
 
@@ -28,5 +28,3 @@ export const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
   en: "en_US",
   ar: "ar_TN",
 };
-
-export const APP_ICON_PATH = "/icon.png";

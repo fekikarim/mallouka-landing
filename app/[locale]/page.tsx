@@ -1,37 +1,37 @@
-import { Hero } from "@/sections/hero";
-import { Brands } from "@/sections/brands";
-import { Statistics } from "@/sections/statistics";
+import { setRequestLocale } from "next-intl/server";
+import { ActionBar } from "@/components/layout/action-bar";
 import { About } from "@/sections/about";
-import { Timeline } from "@/sections/timeline";
-import { Services } from "@/sections/services";
-import { Process } from "@/sections/process";
-import { WhyChoose } from "@/sections/why-choose";
-import { Workshop } from "@/sections/workshop";
-import { Gallery } from "@/sections/gallery";
-import { Testimonials } from "@/sections/testimonials";
-import { Team } from "@/sections/team";
-import { FAQ } from "@/sections/faq";
 import { Contact } from "@/sections/contact";
-import { Maps } from "@/sections/maps";
+import { FAQ } from "@/sections/faq";
+import { Gallery } from "@/sections/gallery";
+import { Hero } from "@/sections/hero";
+import { Process } from "@/sections/process";
+import { Request } from "@/sections/request";
+import { Services } from "@/sections/services";
+import { Team } from "@/sections/team";
+import { Testimonials } from "@/sections/testimonials";
+import { WhyChoose } from "@/sections/why-choose";
 
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   return (
-    <main>
-      <Hero />
-      <Brands />
-      <Statistics />
-      <About />
-      <Timeline />
-      <Services />
-      <Process />
-      <WhyChoose />
-      <Workshop />
-      <Gallery />
-      <Testimonials />
-      <Team />
-      <FAQ />
-      <Contact />
-      <Maps />
-    </main>
+    <>
+      <main id="content" tabIndex={-1} className="outline-none">
+        <Hero />
+        <Request />
+        <Services />
+        <Process />
+        <WhyChoose />
+        <About />
+        <Gallery />
+        <Testimonials />
+        <Team />
+        <FAQ />
+        <Contact />
+      </main>
+      <ActionBar />
+    </>
   );
 }

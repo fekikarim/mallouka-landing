@@ -1,120 +1,61 @@
-"use client";
-
-import React from "react";
-import { OptimizedImage } from "@/components/ui/optimized-image";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ScrollReveal } from "../animations/scroll-reveal";
-import { GlowCard } from "@/components/ui/glow-card";
-import { SectionHeader } from "@/components/ui/section-header";
-import { GlowOrb } from "@/components/ui/glow-orb";
-import { Crosshair, Eye, Gem } from "lucide-react";
+
+const ERAS = [1, 2, 3];
+const PRINCIPLES = ["mission", "vision", "values"] as const;
 
 export const About = () => {
   const t = useTranslations("about");
+  const timeline = useTranslations("timeline");
 
   return (
-    <section id="about" className="relative overflow-hidden">
-      <div className="bg-slate-950 py-24 relative">
-        <GlowOrb color="primary" size="md" className="top-0 right-0 opacity-40" />
-        <GlowOrb color="blue" size="sm" className="bottom-0 left-1/4" />
+    <section id="about" aria-labelledby="about-title" className="section border-t border-line">
+      <div className="page">
+        <div className="grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
+          <figure className="order-last lg:order-first">
+            <Image
+              src="/assets/company/exterior_engines_store_title.webp"
+              alt={t("signAlt")}
+              width={1200}
+              height={1600}
+              sizes="(min-width: 1240px) 390px, (min-width: 1024px) 31vw, 100vw"
+              className="aspect-[4/3] w-full rounded object-cover object-[50%_35%] lg:aspect-[3/4]"
+            />
+            <figcaption className="mt-2 text-sm text-muted">{t("signCaption")}</figcaption>
+          </figure>
 
-        <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 relative z-10">
-          <SectionHeader
-            title={t("title")}
-            subtitle={t("subtitle")}
-            dark
-          />
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <ScrollReveal variant="fadeInLeft">
-              <div className="relative group">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary-500/20 to-blue-500/10 rounded-3xl blur-2xl group-hover:blur-3xl transition-all duration-700" />
-                <div className="relative rounded-3xl overflow-hidden border border-slate-700/50 shadow-glass">
-                  <OptimizedImage
-                    src="/assets/components/auto-service-illustration.avif"
-                    alt="Mallouka Motors Service"
-                    width={600}
-                    height={500}
-                    fallbackIcon="service"
-                    fallbackText="Mallouka Motors Service"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
-                    className="w-full h-auto object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                </div>
-
-
-              </div>
-            </ScrollReveal>
-
-            <div className="space-y-6">
-              <ScrollReveal variant="fadeInRight" delay={0.1}>
-                <p className="text-lg text-slate-300 leading-relaxed">
-                  {t("description")}
-                </p>
-              </ScrollReveal>
-
-              <ScrollReveal variant="fadeInRight" delay={0.2}>
-                <GlowCard variant="dark" hover>
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-primary-500/15 flex items-center justify-center">
-                      <Crosshair className="w-6 h-6 text-primary-400" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-white mb-2">
-                        {t("mission")}
-                      </h3>
-                      <p className="text-slate-400">{t("missionText")}</p>
-                    </div>
+          <div>
+            <h2 id="about-title" className="title text-navy">
+              {t("title")}
+            </h2>
+            <p className="lead mt-5 max-w-2xl text-muted">{t("description")}</p>
+            <ol className="mt-10 border-b border-line">
+              {ERAS.map((era) => (
+                <li
+                  key={era}
+                  className="grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[6rem_1fr]"
+                >
+                  <span className="heading tabular-nums text-stripe">
+                    {timeline(`item${era}Year`)}
+                  </span>
+                  <div>
+                    <h3 className="heading text-navy">{timeline(`item${era}Title`)}</h3>
+                    <p className="mt-1 text-muted">{timeline(`item${era}Desc`)}</p>
                   </div>
-                </GlowCard>
-              </ScrollReveal>
-
-              <ScrollReveal variant="fadeInRight" delay={0.3}>
-                <GlowCard variant="dark" hover>
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-primary-500/15 flex items-center justify-center">
-                      <Eye className="w-6 h-6 text-primary-400" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-white mb-2">
-                        {t("vision")}
-                      </h3>
-                      <p className="text-slate-400">{t("visionText")}</p>
-                    </div>
-                  </div>
-                </GlowCard>
-              </ScrollReveal>
-
-              <ScrollReveal variant="fadeInRight" delay={0.4}>
-                <GlowCard variant="dark" hover>
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-primary-500/15 flex items-center justify-center">
-                      <Gem className="w-6 h-6 text-primary-400" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-white mb-3">
-                        {t("values")}
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {[t("quality"), t("integrity"), t("reliability")].map(
-                          (value) => (
-                            <span
-                              key={value}
-                              className="px-4 py-1.5 bg-primary-500/10 border border-primary-500/20 text-primary-300 rounded-full text-sm font-medium"
-                            >
-                              {value}
-                            </span>
-                          )
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </GlowCard>
-              </ScrollReveal>
-            </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
+
+        <dl className="mt-14 grid gap-8 md:grid-cols-3 md:gap-12">
+          {PRINCIPLES.map((key) => (
+            <div key={key}>
+              <dt className="font-bold text-navy">{t(key)}</dt>
+              <dd className="mt-1 text-muted">{t(`${key}Text`)}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

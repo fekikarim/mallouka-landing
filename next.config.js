@@ -1,98 +1,66 @@
-const createNextIntlPlugin = require('next-intl/plugin');
+const createNextIntlPlugin = require("next-intl/plugin");
 
-const withNextIntl = createNextIntlPlugin('./app/i18n.ts');
+const withNextIntl = createNextIntlPlugin("./app/i18n.ts");
 
-// Modern Content Security Policy with unsafe-eval for Next.js runtime & Fast Refresh
-const ContentSecurityPolicy = `
-  default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:;
-  style-src 'self' 'unsafe-inline' https:;
-  img-src 'self' blob: data: https:;
-  font-src 'self' data: https:;
-  media-src 'self' blob: data:;
-  connect-src 'self' https: ws: wss:;
-  object-src 'none';
-  base-uri 'self';
-  form-action 'self';
-  frame-ancestors 'self';
-`.replace(/\s{2,}/g, ' ').trim();
+const isDev = process.env.NODE_ENV === "development";
+
+// 'unsafe-inline' stays for scripts because the pages are prerendered: Next.js
+// inlines its bootstrap data and a nonce would force per-request rendering.
+// 'unsafe-eval' and websockets are only needed by Fast Refresh.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "media-src 'self'",
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  "frame-src https://www.google.com",
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https://wa.me https://api.whatsapp.com",
+  "frame-ancestors 'self'",
+].join("; ");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  compress: true,
   poweredByHeader: false,
+  outputFileTracingRoot: __dirname,
   images: {
-    dangerouslyAllowSVG: true,
-    contentDispositionType: 'attachment',
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    formats: ["image/avif", "image/webp"],
+    qualities: [60, 75],
+    deviceSizes: [360, 480, 640, 720, 828, 1080, 1280, 1600],
+    imageSizes: [160, 240, 320],
     minimumCacheTTL: 31536000,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
   },
   async headers() {
     return [
       {
-        source: '/:path*',
+        source: "/:path*",
         headers: [
-          {
-            key: 'Content-Security-Policy',
-            value: ContentSecurityPolicy,
-          },
-          {
-            key: 'X-Frame-Options',
-            value: 'SAMEORIGIN',
-          },
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
-          },
-          {
-            key: 'Referrer-Policy',
-            value: 'strict-origin-when-cross-origin',
-          },
-          {
-            key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
-          },
+          { key: "Content-Security-Policy", value: contentSecurityPolicy },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
       {
-        source: '/(service-worker|sw).js',
+        source: "/(service-worker|sw).js",
         headers: [
-          {
-            key: 'Content-Type',
-            value: 'application/javascript; charset=utf-8',
-          },
-          {
-            key: 'Cache-Control',
-            value: 'no-cache, no-store, must-revalidate',
-          },
-          {
-            key: 'Service-Worker-Allowed',
-            value: '/',
-          },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Service-Worker-Allowed", value: "/" },
         ],
       },
       {
-        source: '/manifest.json',
+        source: "/manifest.json",
         headers: [
-          {
-            key: 'Content-Type',
-            value: 'application/manifest+json; charset=utf-8',
-          },
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=86400',
-          },
+          { key: "Content-Type", value: "application/manifest+json; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=86400" },
         ],
       },
     ];
@@ -100,4 +68,3 @@ const nextConfig = {
 };
 
 module.exports = withNextIntl(nextConfig);
-
