@@ -251,9 +251,23 @@
     "developedBy": "Site conçu et développé par"
   },
   "errors": {
-    "title": "Une erreur s’est produite",
-    "description": "Nous nous excusons pour la gêne occasionnée. Une erreur inattendue s’est produite. Veuillez réessayer.",
-    "retry": "Réessayer"
+    "title": "Le moteur a calé",
+    "description": "Une erreur inattendue a interrompu la page. Relancez-la, ou appelez-nous si le problème continue.",
+    "retry": "Relancer la page",
+    "rev": "Maintenir appuyé pour accélérer",
+    "waysOut": "Ça ne repart pas ?",
+    "links": {
+      "home": {
+        "label": "Page d’accueil",
+        "text": "Revenir au début"
+      },
+      "call": {
+        "label": "Appeler"
+      },
+      "whatsapp": {
+        "label": "WhatsApp"
+      }
+    }
   },
   "notFound": {
     "title": "Page introuvable",
@@ -284,10 +298,18 @@
   "offline": {
     "title": "Mode Hors Ligne",
     "subtitle": "Vous êtes actuellement hors ligne. Mallouka Motors reste joignable par téléphone ou WhatsApp.",
+    "heading": "Connexion à plat",
+    "description": "Vérifiez le Wi-Fi ou les données mobiles. La page se rechargera dès le retour du réseau.",
     "retry": "Vérifier la connexion",
-    "emergencyTitle": "Assistance Téléphonique Directe",
-    "workshop": "Atelier Mécanique",
-    "parts": "Moteurs & Pièces de Rechange"
+    "checking": "Vérification en cours…",
+    "failed": "Toujours pas de connexion.",
+    "online": "Connexion rétablie, la page arrive.",
+    "waysOut": "Le téléphone marche sans Internet",
+    "callName": "Appeler {name}",
+    "savedHome": {
+      "label": "Page d’accueil",
+      "text": "Copie enregistrée sur votre appareil"
+    }
   },
   "pwa": {
     "offlineTitle": "Vous êtes hors ligne",

@@ -251,9 +251,23 @@
     "developedBy": "Website designed and developed by"
   },
   "errors": {
-    "title": "Something went wrong",
-    "description": "We apologize for the inconvenience. An unexpected error has occurred. Please try again.",
-    "retry": "Try Again"
+    "title": "The engine stalled",
+    "description": "An unexpected error stopped the page. Restart it, or call us if the problem continues.",
+    "retry": "Restart the page",
+    "rev": "Hold to rev the engine",
+    "waysOut": "Still not starting?",
+    "links": {
+      "home": {
+        "label": "Home page",
+        "text": "Go back to the start"
+      },
+      "call": {
+        "label": "Call"
+      },
+      "whatsapp": {
+        "label": "WhatsApp"
+      }
+    }
   },
   "notFound": {
     "title": "Page Not Found",
@@ -284,10 +298,18 @@
   "offline": {
     "title": "Offline Mode",
     "subtitle": "You are currently offline. Mallouka Motors remains reachable via phone or WhatsApp.",
+    "heading": "Your connection is flat",
+    "description": "Check your Wi-Fi or mobile data. The page will reload as soon as the network is back.",
     "retry": "Check connection",
-    "emergencyTitle": "Direct Phone Support",
-    "workshop": "Mechanical Workshop",
-    "parts": "Engines & Spare Parts"
+    "checking": "Checking…",
+    "failed": "Still no connection.",
+    "online": "Back online, loading the page.",
+    "waysOut": "The phone works without internet",
+    "callName": "Call {name}",
+    "savedHome": {
+      "label": "Home page",
+      "text": "Copy saved on your device"
+    }
   },
   "pwa": {
     "offlineTitle": "You are offline",

@@ -13,7 +13,7 @@ interface SiteDocumentProps {
 
 /** The HTML document with the header and footer, shared by the pages and the 404. */
 export const SiteDocument = async ({ locale, children }: SiteDocumentProps) => {
-  const { errors } = await getMessages({ locale });
+  const { errors, cta } = await getMessages({ locale });
   const t = await getTranslations({ locale });
 
   return (
@@ -30,7 +30,7 @@ export const SiteDocument = async ({ locale, children }: SiteDocumentProps) => {
           {t("nav.skip")}
         </a>
         <Header />
-        <NextIntlClientProvider locale={locale} messages={{ errors }}>
+        <NextIntlClientProvider locale={locale} messages={{ errors, cta }}>
           {children}
         </NextIntlClientProvider>
         <Footer />

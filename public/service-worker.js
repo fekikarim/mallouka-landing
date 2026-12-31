@@ -1,18 +1,17 @@
 /**
- * Mallouka Motors — Production PWA Service Worker (v4)
- * Comprehensive Offline Support, Multi-Tier Caching & Safe Fallbacks
+ * Mallouka Motors service worker (v5)
+ * Saves the home and offline pages of each language with the files they need,
+ * so both open complete without a connection.
  */
 
-const CACHE_VERSION = "mallouka-v4";
+const CACHE_VERSION = "mallouka-v5";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const IMAGES_CACHE = `${CACHE_VERSION}-images`;
 
-const PRECACHE_ASSETS = [
-  "/",
-  "/fr",
-  "/en",
-  "/ar",
+const LOCALES = ["fr", "en", "ar"];
+const SAVED_PAGES = LOCALES.flatMap((locale) => [`/${locale}`, `/${locale}/offline`]);
+const SAVED_FILES = [
   "/manifest.json",
   "/icon.png",
   "/icon-192.png",
@@ -20,122 +19,80 @@ const PRECACHE_ASSETS = [
   "/assets/logo/mallouka-motors-logo-cropped.webp",
 ];
 
-// Offline HTML fallback for navigation when completely offline
-const OFFLINE_HTML = `
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mallouka Motors — Mode Hors Ligne</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #fff; color: #0a1733; font: 1rem/1.6 system-ui, sans-serif; min-height: 100vh; border-bottom: 5rem solid #1550b0; padding: 4rem 1.5rem; }
-    .card { max-width: 32rem; margin: 0 auto; border-top: 10px solid #d5071a; padding-top: 2rem; }
-    .icon { color: #001c54; margin-bottom: 1rem; }
-    h1 { font-size: 1.75rem; line-height: 1.2; color: #001c54; margin-bottom: 0.75rem; }
-    p { color: #475672; margin-bottom: 1.75rem; }
-    .btn { min-height: 3rem; padding: 0.75rem 1.5rem; background: #d5071a; color: #fff; font: inherit; font-weight: 700; border: 0; border-radius: 6px; cursor: pointer; }
-    .btn:hover { background: #ad0414; }
-    .contacts { margin-top: 2rem; display: grid; gap: 0.25rem; }
-    .contact-link { color: #1550b0; font-weight: 600; min-height: 2.75rem; display: inline-flex; align-items: center; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="icon">
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="1" y1="1" x2="23" y2="23"></line>
-        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
-        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
-        <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
-        <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
-        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-        <line x1="12" y1="20" x2="12.01" y2="20"></line>
-      </svg>
-    </div>
-    <h1>Vous êtes hors ligne</h1>
-    <p>Aucune connexion Internet détectée. Mallouka Motors reste joignable directement par téléphone ou WhatsApp.</p>
-    <button class="btn" onclick="window.location.reload()">Réessayer la connexion</button>
-    <div class="contacts">
-      <span>Assistance d'urgence</span>
-      <a class="contact-link" href="tel:+21624270888">Atelier & Service : +216 24 270 888</a>
-      <a class="contact-link" href="tel:+21644511011">Moteurs & Pièces : +216 44 511 011</a>
-    </div>
-  </div>
-</body>
-</html>
-`.trim();
+const savePage = async (path) => {
+  const response = await fetch(path, { cache: "reload" });
+  if (!response.ok || response.redirected) throw new Error(`Could not save ${path}`);
+  const html = await response.clone().text();
+  const cache = await caches.open(PAGES_CACHE);
+  await cache.put(path, response);
+  return html.match(/\/_next\/static\/[^"'\\\s)]+/g) || [];
+};
 
-// 1. INSTALL
+// 1. INSTALL. If a page or file cannot be saved, the browser tries again later.
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(STATIC_CACHE)
-      .then((cache) => {
-        return cache.addAll(PRECACHE_ASSETS).catch(() => undefined);
-      })
-      .then(() => self.skipWaiting())
+    (async () => {
+      const files = (await Promise.all(SAVED_PAGES.map(savePage))).flat();
+      const cache = await caches.open(STATIC_CACHE);
+      await cache.addAll([...new Set([...SAVED_FILES, ...files])]);
+      await self.skipWaiting();
+    })()
   );
 });
 
-// 2. ACTIVATE — Purge old caches
+// 2. ACTIVATE: remove the caches of earlier versions
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => {
-        return Promise.all(
-          keys.map((key) => {
-            if (!key.startsWith(CACHE_VERSION)) {
-              return caches.delete(key);
-            }
-          })
-        );
-      })
+      .then((keys) =>
+        Promise.all(
+          keys.filter((key) => !key.startsWith(CACHE_VERSION)).map((key) => caches.delete(key))
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
+
+const offlineResponse = async (request, url) => {
+  const saved = await caches.match(request, { ignoreVary: true });
+  if (saved) return saved;
+
+  if (url.pathname === "/") {
+    const language = (self.navigator.language || "").slice(0, 2);
+    return Response.redirect(`/${LOCALES.includes(language) ? language : "fr"}`);
+  }
+
+  const folder = url.pathname.split("/")[1];
+  const locale = LOCALES.includes(folder) ? folder : "fr";
+  const page = await caches.match(`/${locale}/offline`, { ignoreVary: true });
+  return page || Response.error();
+};
 
 // 3. FETCH
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Skip non-GET requests
   if (request.method !== "GET") return;
 
-  // In local development, bypass caching completely so hot-reload and dev builds work smoothly
-  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
-    return;
-  }
+  // In local development, bypass caching so that rebuilt files show up
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") return;
 
-  // Skip cross-origin requests
-  if (url.origin !== self.location.origin) {
-    return;
-  }
+  if (url.origin !== self.location.origin) return;
 
-  // A. Navigation (HTML Pages): Network-first with cache fallback
+  // A. Pages: network first, then the saved copy, then the offline page
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.status === 200) {
+          if (response.status === 200 && !response.redirected) {
             const clone = response.clone();
             caches.open(PAGES_CACHE).then((cache) => cache.put(request, clone));
           }
           return response;
         })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          if (cached) return cached;
-          const fallbackLocale = await caches.match("/fr");
-          if (fallbackLocale) return fallbackLocale;
-          return new Response(OFFLINE_HTML, {
-            status: 200,
-            headers: { "Content-Type": "text/html; charset=utf-8" },
-          });
-        })
+        .catch(() => offlineResponse(request, url))
     );
     return;
   }

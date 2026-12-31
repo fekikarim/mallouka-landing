@@ -1,10 +1,12 @@
-import { ArrowRight, Phone } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ActionBar } from "@/components/layout/action-bar";
 import { SiteDocument } from "@/components/layout/site-document";
 import { BrakeDisc } from "@/components/ui/brake-disc";
+import { CallButton } from "@/components/ui/call-button";
+import { StatusPage } from "@/components/ui/status-page";
+import { WaysOut } from "@/components/ui/ways-out";
 import { companyData } from "@/data/company";
-import { isolateLtr, localPhone, telHref } from "@/lib/contact";
+import { isolateLtr, localPhone } from "@/lib/contact";
 import { SITE_NAME } from "@/lib/seo/constants";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { siteMetadata, siteViewport } from "@/lib/seo/site";
@@ -44,54 +46,36 @@ export default async function NotFound() {
 
   return (
     <SiteDocument locale={locale}>
-      <main id="content" tabIndex={-1} className="lost outline-none">
-        <div className="page lost-wall">
-          <div className="pt-10 sm:pt-14 lg:pb-20 lg:pt-16">
-            <h1 className="display text-navy">{t("heading")}</h1>
-            <p className="lead mt-5 max-w-md text-muted">{t("description")}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={`/${locale}`} className="btn btn-primary px-7 text-lg">
-                {t("backHome")}
-              </a>
-              <a
-                href={telHref(companyData.phone)}
-                className="btn btn-outline hidden px-6 text-lg md:inline-flex"
-              >
-                <Phone className="h-5 w-5" aria-hidden />
-                {cta("callNumber", { phone: isolateLtr(localPhone(companyData.phone)) })}
-              </a>
-            </div>
-          </div>
-
-          <div className="lost-number" dir="ltr">
+      <StatusPage
+        title={t("heading")}
+        description={t("description")}
+        actions={
+          <>
+            <a href={`/${locale}`} className="btn btn-primary px-7 text-lg">
+              {t("backHome")}
+            </a>
+            <CallButton
+              label={cta("callNumber", { phone: isolateLtr(localPhone(companyData.phone)) })}
+            />
+          </>
+        }
+        art={
+          <div className="number-404" dir="ltr">
             <Four />
             <BrakeDisc label={t("spin")} />
             <Four />
           </div>
-        </div>
-
-        <div className="on-paint bg-paint text-white">
-          <div className="stripe stripe-paint" aria-hidden />
-          <nav aria-labelledby="ways-out" className="page pb-12 pt-10 lg:pb-14 lg:pt-12">
-            <h2 id="ways-out" className="heading">
-              {t("waysOut")}
-            </h2>
-            <ul className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-              {WAYS_OUT.map((key) => (
-                <li key={key}>
-                  <a href={`/${locale}#${key}`} className="way-out">
-                    <span>
-                      <span className="block font-bold">{t(`links.${key}.label`)}</span>
-                      <span className="mt-0.5 block text-on-paint">{t(`links.${key}.text`)}</span>
-                    </span>
-                    <ArrowRight className="way-out-arrow h-5 w-5 shrink-0" aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </main>
+        }
+      >
+        <WaysOut
+          title={t("waysOut")}
+          links={WAYS_OUT.map((key) => ({
+            href: `/${locale}#${key}`,
+            label: t(`links.${key}.label`),
+            text: t(`links.${key}.text`),
+          }))}
+        />
+      </StatusPage>
       <ActionBar />
     </SiteDocument>
   );

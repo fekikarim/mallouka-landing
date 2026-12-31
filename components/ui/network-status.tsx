@@ -51,7 +51,7 @@ export const NetworkStatus = ({ labels }: NetworkStatusProps) => {
   const Icon = isOffline ? WifiOff : Wifi;
 
   return (
-    <div role="status" className="fixed inset-x-4 bottom-24 z-50 sm:start-auto sm:end-6 md:bottom-6">
+    <div role="status" className="network-toast fixed inset-x-4 bottom-24 z-50 sm:start-auto sm:end-6 md:bottom-6">
       {status !== "idle" && (
         <div className="flex items-center gap-3 rounded border-s-4 border-stripe bg-navy px-4 py-3 text-white">
           <Icon className="h-5 w-5 shrink-0" aria-hidden />

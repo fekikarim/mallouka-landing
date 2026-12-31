@@ -1,9 +1,11 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { MessageCircle, Phone } from "lucide-react";
-import { RetryButton } from "@/components/ui/retry-button";
-import { StatusPage } from "@/components/ui/status-page";
+import { ActionBar } from "@/components/layout/action-bar";
+import { CallButton } from "@/components/ui/call-button";
+import { OfflineScreen } from "@/components/ui/offline-screen";
+import { WaysOut } from "@/components/ui/ways-out";
 import { companyData } from "@/data/company";
-import { telHref, whatsappUrl } from "@/lib/contact";
+import { teamData } from "@/data/team";
+import { isolateLtr, localPhone, telHref } from "@/lib/contact";
 import { SITE_NAME } from "@/lib/seo/constants";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -22,39 +24,44 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
+/** The service worker shows this page when an address cannot be reached. */
 export default async function OfflinePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("offline");
   const cta = await getTranslations("cta");
 
-  const places = [
-    { name: t("parts"), phone: companyData.shop.phone },
-    { name: t("workshop"), phone: companyData.workshop.phone },
-  ];
-
   return (
-    <StatusPage title={t("title")} description={t("subtitle")}>
-      <RetryButton label={t("retry")} />
-      <h2 className="heading mt-12 text-navy">{t("emergencyTitle")}</h2>
-      <ul className="mt-4 max-w-xl divide-y divide-line border-y border-line">
-        {places.map(({ name, phone }) => (
-          <li key={name} className="flex flex-wrap items-center justify-between gap-x-6 py-2">
-            <span>{name}</span>
-            <a href={telHref(phone)} className="link">
-              <Phone className="h-5 w-5" aria-hidden />
-              <bdi>{phone}</bdi>
-            </a>
-          </li>
-        ))}
-        <li className="flex flex-wrap items-center justify-between gap-x-6 py-2">
-          <span>{cta("whatsapp")}</span>
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="link">
-            <MessageCircle className="h-5 w-5" aria-hidden />
-            <bdi>{companyData.whatsapp}</bdi>
-          </a>
-        </li>
-      </ul>
-    </StatusPage>
+    <>
+      <OfflineScreen
+        home={`/${locale}`}
+        labels={{
+          title: t("heading"),
+          description: t("description"),
+          retry: t("retry"),
+          checking: t("checking"),
+          failed: t("failed"),
+          online: t("online"),
+        }}
+        callButton={
+          <CallButton
+            label={cta("callNumber", { phone: isolateLtr(localPhone(companyData.phone)) })}
+          />
+        }
+      >
+        <WaysOut
+          title={t("waysOut")}
+          links={[
+            ...teamData.map(({ name, phone }) => ({
+              href: telHref(phone),
+              label: t("callName", { name }),
+              text: isolateLtr(localPhone(phone)),
+            })),
+            { href: `/${locale}`, label: t("savedHome.label"), text: t("savedHome.text") },
+          ]}
+        />
+      </OfflineScreen>
+      <ActionBar />
+    </>
   );
 }

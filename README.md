@@ -151,6 +151,7 @@ mallouka-landing/
 ├── app/
 │   ├── [locale]/           # Layout, page, error, offline
 │   ├── global-not-found.tsx # 404 page, in the language of the address
+│   ├── global-error.tsx    # Error page when the header or footer itself fails
 │   ├── fonts.ts            # Archivo and Noto Kufi Arabic
 │   ├── globals.css         # Design tokens and component classes
 │   └── sitemap.ts
