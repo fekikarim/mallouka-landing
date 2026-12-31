@@ -1,250 +1,249 @@
 <div align="center">
 
-  <img src="public/assets/logo/mallouka-motors-logo-transparent.svg" alt="Mallouka Motors Logo" width="160" height="160" />
+<a href="https://mallouka-motors.netlify.app/en"><img src="public/og/en.jpg" width="100%" alt="Mallouka Motors: engines imported from Europe, fitted in our workshop"></a>
 
-  # Mallouka Motors Official Landing Page
-  
-  **Tunisia's Trusted Automotive Specialists Since 2003**  
-  *Known for years as **Allo Casse Auto***
+# Mallouka Motors
 
-  <p align="center">
-    <a href="https://mallouka-motors.netlify.app" target="_blank">
-      <img src="https://img.shields.io/badge/Production-mallouka--motors.netlify.app-2d96da?style=for-the-badge&logo=netlify&logoColor=white" alt="Production Ready" />
-    </a>
-    <a href="https://nextjs.org" target="_blank">
-      <img src="https://img.shields.io/badge/Next.js-15.5-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
-    </a>
-    <a href="https://react.dev" target="_blank">
-      <img src="https://img.shields.io/badge/React-19.0.0-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
-    </a>
-    <a href="https://www.typescriptlang.org" target="_blank">
-      <img src="https://img.shields.io/badge/TypeScript-5.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    </a>
-    <a href="https://tailwindcss.com" target="_blank">
-      <img src="https://img.shields.io/badge/TailwindCSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
-    </a>
-  </p>
+The website of Mallouka Motors, an engine importer, parts shop and mechanical workshop in Tunis.<br>One page, three languages, and a WhatsApp message ready to send.
 
-  <p align="center">
-    <strong>Languages Supported:</strong> English (<code>/en</code>) • Français (<code>/fr</code>) • العربية (<code>/ar</code> with native RTL)
-  </p>
+<strong>English</strong> · <a href="README.fr.md">Français</a> · <a href="README.ar.md">العربية</a>
 
-  <p align="center">
-    <a href="#-project-overview">Project Overview</a> •
-    <a href="#-branding--heritage">Branding & Heritage</a> •
-    <a href="#-core-features">Features</a> •
-    <a href="#-technology-stack">Tech Stack</a> •
-    <a href="#-architecture--directory-structure">Architecture</a> •
-    <a href="#-project-sections">Sections</a> •
-    <a href="#-enterprise-contact--branches">Contact & Branches</a> •
-    <a href="#-author--credits">Author</a>
-  </p>
+<p>
+  <img alt="Next.js 15.5" src="https://img.shields.io/badge/Next.js-15.5-001c54?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-1550b0?style=flat-square&logo=react&logoColor=white">
+  <img alt="TypeScript 5.9" src="https://img.shields.io/badge/TypeScript-5.9-1550b0?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Tailwind CSS 3.4" src="https://img.shields.io/badge/Tailwind%20CSS-3.4-1550b0?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img alt="next-intl 3.26" src="https://img.shields.io/badge/next--intl-3.26-1550b0?style=flat-square&logo=googletranslate&logoColor=white">
+  <img alt="Netlify live" src="https://img.shields.io/badge/Netlify-live-d5071a?style=flat-square&logo=netlify&logoColor=white">
+</p>
+
+<strong><a href="https://mallouka-motors.netlify.app/en">Visit the site</a></strong>
+
+<sub><a href="#about-the-project">About the project</a> · <a href="#screens">Screens</a> · <a href="#features">Features</a> · <a href="#technology">Technology</a> · <a href="#getting-started">Getting started</a> · <a href="#project-structure">Project structure</a> · <a href="#changing-the-content">Changing the content</a> · <a href="#design-system">Design system</a> · <a href="#deployment-and-security">Deployment and security</a> · <a href="#contact">Contact</a> · <a href="#author-and-rights">Author and rights</a></sub>
 
 </div>
 
 ---
 
-## 🌟 Executive Summary
+## About the project
 
-**Mallouka Motors** (formerly founded as *Marsa Casse* in 2003 and long recognized across Tunisia and North Africa as *Allo Casse Auto*) is a premier automotive enterprise specializing in certified imported engines, gearboxes, electrical components, and automotive spare parts imported directly from European partners (France, Belgium, Germany, Italy, and Spain).
+Mallouka Motors imports engines, gearboxes and spare parts from Europe, sells them in its shop and fits them in its own workshop. Many customers still know it as **Allo Casse Auto**.
 
-This repository contains the **official corporate landing page and digital showroom** for Mallouka Motors. Engineered with **Next.js 15+ App Router**, **React 19**, **TypeScript**, and **Tailwind CSS**, the platform delivers an ultra-high performance, multi-lingual, and fully accessible web experience engineered to international corporate standards.
+The site has one job: help a driver ask for the right part. Visitors pick a make, describe the car, and WhatsApp opens with the message already written.
 
-- 🌐 **Official Production URL**: [https://mallouka-motors.netlify.app](https://mallouka-motors.netlify.app)
-- 🏢 **Official Brand Name**: Mallouka Motors
-- 📜 **Historical Public Heritage**: Allo Casse Auto (*"Known for years as Allo Casse Auto"*)
-- 📍 **Headquarters**: Bhar Lazreg, La Marsa, Tunis, Tunisia
+| Year | Name | What changed |
+| --- | --- | --- |
+| 2003 | Marsa Casse | The first years in automotive services, in La Marsa |
+| 2012 | Allo Casse Auto | A new name and more services, for customers across Tunisia |
+| 2020 | Mallouka Motors | Two addresses and a complete offer, from the part to the fitting |
 
----
+## Screens
 
-## 🏢 Branding & Heritage Strategy
+<p align="center">
+  <img src="docs/screenshots/en/home.webp" width="100%" alt="Home page">
+  <br><sub>Home page</sub>
+</p>
 
-Over more than two decades, the enterprise evolved across three key milestones:
+<p align="center">
+  <img src="docs/screenshots/en/request.webp" width="100%" alt="Request form: 29 makes and a message written as you type">
+  <br><sub>Request form: 29 makes and a message written as you type</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/en/phones.webp" width="100%" alt="On a phone: call and WhatsApp buttons stay within reach">
+  <br><sub>On a phone: call and WhatsApp buttons stay within reach</sub>
+</p>
+
+### When something goes wrong
+
+A wrong address, a lost connection or a crash each has its own screen. Each one shows a car part you can recognise, says what happened, and offers a way forward.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="docs/screenshots/en/404.webp"><img src="docs/screenshots/en/404.webp" alt="404: page not found"></a>
+      <br><strong>404: page not found</strong><br>The 0 is a brake disc. Spin it by mouse, touch or keyboard.
+    </td>
+    <td width="33%" valign="top">
+      <a href="docs/screenshots/en/offline.webp"><img src="docs/screenshots/en/offline.webp" alt="Offline"></a>
+      <br><strong>Offline</strong><br>A flat battery. It reconnects while the network is tested, then the page loads.
+    </td>
+    <td width="33%" valign="top">
+      <a href="docs/screenshots/en/error.webp"><img src="docs/screenshots/en/error.webp" alt="Error"></a>
+      <br><strong>Error</strong><br>A stalled engine. Hold the dial to rev it, or restart the page.
+    </td>
+  </tr>
+</table>
+
+## Features
+
+| For visitors | How it works |
+| --- | --- |
+| **Three languages** | French by default, English, and Arabic laid out from right to left |
+| **Request form** | Builds a WhatsApp message. The site stores nothing |
+| **Gallery** | 18 photos and videos with filters. Videos load only when opened |
+| **Maps on demand** | Google Maps loads only after a click |
+| **Works offline** | After a first visit, the home page opens from a saved copy |
+| **Accessible** | Keyboard use, visible focus, native HTML controls, and reduced motion respected |
+| **Easy to share** | Page titles, descriptions and preview images in each language, plus structured data and a sitemap |
+
+Lighthouse, mobile, on a local production build (31 December 2026):
+
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Home page (FR) | 97 | 100 | 100 | 100 |
+| Home page (EN) | 100 | 100 | 100 | 100 |
+| Home page (AR) | 100 | 100 | 100 | 100 |
+
+<sub>Scores vary slightly between runs. The 404 and offline pages are kept out of search engines on purpose.</sub>
+
+## Technology
+
+| Layer | Tool | Role |
+| --- | --- | --- |
+| Framework | [Next.js](https://nextjs.org) 15.5, App Router | Pages built in advance, images, metadata |
+| Interface | [React](https://react.dev) 19 | Components |
+| Language | [TypeScript](https://www.typescriptlang.org) 5.9 | Typed components and data |
+| Styles | [Tailwind CSS](https://tailwindcss.com) 3.4 | Utilities on top of CSS variables |
+| Translation | [next-intl](https://next-intl.dev) 3.26 | Routes and text for each language |
+| Icons | [Lucide](https://lucide.dev) | Interface icons |
+| Hosting | [Netlify](https://www.netlify.com) | Deploys on every push to `main` |
+
+Animations use CSS and small React components, with no animation library.
 
 ```mermaid
-timeline
-    title Mallouka Motors Enterprise Evolution
-    2003 : Marsa Casse : Founded in La Marsa, pioneering imported automotive parts & mechanical repairs
-    2012 : Allo Casse Auto : Major nationwide expansion & iconic brand identity recognized by tens of thousands
-    2020 : Mallouka Motors : Modern corporate restructuring, international logistics & multi-branch expansion
-    Present : Unified Digital Identity : Official Mallouka Motors brand preserving full Allo Casse Auto heritage
+flowchart LR
+  A["Visitor opens an address"] --> B{"Connected?"}
+  B -- "No" --> F["Offline page, or saved copy"]
+  B -- "Yes" --> C{"Language in the address?"}
+  C -- "No" --> R["Redirect to the visitor's language"]
+  R --> C
+  C -- "Known page" --> D["Home page in that language"]
+  C -- "Unknown page" --> E["404 page"]
+  classDef page fill:#1550b0,stroke:#001c54,color:#ffffff
+  classDef alert fill:#d5071a,stroke:#ad0414,color:#ffffff
+  class D page
+  class E,F alert
 ```
 
-### Design Tokens
-The palette comes from the logo and from the paintwork on both premises: white wall, red stripe, blue base. Every token is a CSS variable in `app/globals.css`; `tailwind.config.ts` only gives them names.
+## Getting started
 
-| Token | Value | Use |
-| :--- | :--- | :--- |
-| `wall` / `plaster` | `#ffffff` / `#f2f5f9` | Page and alternate section backgrounds |
-| `navy` | `#001c54` | Headings, secondary buttons, the process section |
-| `paint` | `#1550b0` | Blue base, links, focus rings |
-| `stripe` | `#d5071a` | Primary button only, plus the painted stripe |
-| `ink` / `muted` | `#0a1733` / `#475672` | Body and secondary text |
-| Fonts | Archivo, Noto Kufi Arabic | Self-hosted through `next/font` |
+You need [Node.js](https://nodejs.org) 20 or newer and npm. No environment variables or API keys are required.
 
-Rules: one red action per view, 6px corners, no shadows or gradients, and motion only through `transform` and `opacity` with a `prefers-reduced-motion` fallback.
-
----
-
-## ⚡ Core Features & Technical Highlights
-
-### 1. Seamless Multi-Language Architecture (i18n & RTL)
-- Built on **`next-intl`** with zero-layout-shift routing (`/en`, `/fr`, `/ar`).
-- Full Bidirectional Support: Dynamically sets document attributes (`dir="rtl" lang="ar"`) ensuring natural right-to-left flow for Arabic users.
-- Visible FR / EN / ع links in the sticky header.
-
-### 2. High-Performance Media & Asset Delivery
-- Next.js Image Optimization utilizing modern **AVIF** and **WebP** formats with responsive srcSets.
-- Local 720p MP4 videos that load only when opened.
-- Dynamic lightbox modal for visual examination of imported engines, showroom floor, and mechanical equipment.
-
-### 3. Enterprise SEO & Social Graph (CWV-Optimized)
-- Complete JSON-LD Structured Data (`schema.org/AutoRepair`) for enhanced Google Rich Snippets.
-- Canonical URLs, and generated `sitemap.xml` (with language alternates) and `robots.txt`.
-- Every page calls `buildMetadata()` in `lib/seo/metadata.ts` from its own `generateMetadata`, which sets the title, description, canonical, Open Graph and Twitter tags. The site address is set once, in `lib/seo/constants.ts`.
-- Share images are `public/og/{fr,en,ar}.jpg` (1200×630). Rename the file when the picture changes, because social networks cache images by address.
-- OpenGraph and Twitter Cards metadata pre-configured with multi-lingual fallbacks.
-
-### 4. Interactive & Accessible UI System
-- Request form that turns make, model and need into a ready WhatsApp message. The site stores nothing.
-- Native `<dialog>`, `<details>` and radio inputs, so keyboard and screen readers work without extra libraries.
-- Google Maps loads only when a visitor asks for it.
-- Content Security Policy and other security headers in `next.config.js`.
-
----
-
-## 🛠️ Technology Stack
-
-```mermaid
-graph TD
-    Client[Web Browser / Client] --> CDN[Netlify Global Edge CDN]
-    CDN --> NextApp[Next.js 15.5 App Router]
-    
-    subgraph Frontend Architecture
-        NextApp --> I18n[next-intl Routing: en / fr / ar]
-        NextApp --> Sections[11 Page Sections]
-        NextApp --> UI[Tailwind CSS + CSS-only motion]
-        NextApp --> SEO[Schema.org JSON-LD + OpenGraph Generator]
-    end
-
-    subgraph Data & Assets Layer
-        Sections --> DataStore[Structured TypeScript Data Stores]
-        Sections --> MediaAssets[AVIF / WebP / SVG Asset Pipeline]
-    end
-```
-
-| Layer | Technology | Version | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Core Framework** | [Next.js](https://nextjs.org/) (App Router) | `^15.5` | Server-side rendering, static site generation, routing |
-| **UI Library** | [React](https://react.dev/) | `^19.0.0` | Declarative component architecture |
-| **Type Safety** | [TypeScript](https://www.typescriptlang.org/) | `^5.3.0` | Strict static typing across components and data |
-| **Styling** | [Tailwind CSS](https://tailwindcss.com/) | `^3.4.0` | Utility-first responsive styling and design tokens |
-| **Internationalization** | [next-intl](https://next-intl-docs.vercel.app/) | `^3.0.0` | Multi-language translation dictionaries & middleware |
-| **Icons** | [Lucide React](https://lucide.dev/) | `^0.468.0` | Crisp modern vector iconography |
-
----
-
-## 📂 Architecture & Directory Structure
-
-```
-mallouka-landing/
-├── app/
-│   ├── [locale]/           # Layout, page, error, offline
-│   ├── global-not-found.tsx # 404 page, in the language of the address
-│   ├── global-error.tsx    # Error page when the header or footer itself fails
-│   ├── fonts.ts            # Archivo and Noto Kufi Arabic
-│   ├── globals.css         # Design tokens and component classes
-│   └── sitemap.ts
-├── components/
-│   ├── layout/             # Header, mobile menu, language links, action bar, footer
-│   └── ui/                 # Request form, gallery, map, hours, logo, status page
-├── data/                   # Company, brands, gallery and team records
-├── lib/                    # Contact links, class names, SEO metadata
-├── messages/               # fr.json, en.json, ar.json (all page copy)
-├── public/                 # Images, videos, icons, service worker
-├── sections/               # One file per page section
-├── middleware.ts           # Locale detection
-├── next.config.js          # Security headers, image sizes, next-intl
-└── tailwind.config.ts      # Names for the CSS variables
-```
-
----
-
-## 📑 Project Sections
-
-1. **Hero** (`hero.tsx`): offer, main actions, key figures
-2. **Request** (`request.tsx`): 29 makes and the WhatsApp message builder
-3. **Services** (`services.tsx`): shop and workshop
-4. **Process** (`process.tsx`): four steps, plus the custom order
-5. **Why choose us** (`why-choose.tsx`)
-6. **About** (`about.tsx`): history since 2003, mission, vision, values
-7. **Gallery** (`gallery.tsx`): photos and videos with filters
-8. **Testimonials** (`testimonials.tsx`)
-9. **Team** (`team.tsx`): direct call and WhatsApp links
-10. **FAQ** (`faq.tsx`)
-11. **Contact** (`contact.tsx`): both addresses, maps, opening hours
-
----
-
-## 🚀 Getting Started Locally
-
-### Prerequisites
-- **Node.js**: `v18.18.0` or higher (Node 20+ recommended)
-- **npm** or **pnpm** installed on your system
-
-### Installation & Execution
 ```bash
-# 1. Clone the repository
+# Get the code
 git clone https://github.com/fekikarim/mallouka-landing.git
 cd mallouka-landing
 
-# 2. Install dependencies
+# Install the packages
 npm install
 
-# 3. Launch development server
+# Start the development server
 npm run dev
-
-# 4. Open in browser
-# Accessible at: http://localhost:3000 (auto-redirects to /fr or /en)
 ```
 
-### Production Build
+Open [localhost:3000](http://localhost:3000). It redirects to `/fr`, `/en` or `/ar`, depending on your browser.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with live reload |
+| `npm run build` | Production build |
+| `npm run start` | Serves the production build |
+| `npm run lint` | Checks the code with ESLint |
+
+> [!NOTE]
+> To see the special screens locally, open `/en/offline` or any wrong address such as `/en/nope`. The service worker is switched off on `localhost`, so test real offline use on the live site.
+
+## Project structure
+
+```text
+mallouka-landing/
+├── app/
+│   ├── [locale]/             One layout, home page, error page and offline page per language
+│   ├── global-not-found.tsx  404 page
+│   ├── global-error.tsx      Error page when the header or footer itself fails
+│   └── globals.css           Design tokens and component styles
+├── components/
+│   ├── layout/               Header, menu, footer, action bar
+│   └── ui/                   Form, gallery, maps, and the 404, offline and error screens
+├── sections/                 One file per section of the home page
+├── data/                     Contact details, makes, gallery, team
+├── messages/                 All text: fr.json, en.json, ar.json
+├── lib/                      Contact links, metadata, structured data
+├── public/                   Images, videos, share images, service worker
+├── docs/screenshots/         Screenshots used in these files
+├── middleware.ts             Language detection
+└── next.config.js            Security headers, images, rewrites
+```
+
+## Changing the content
+
+| To change | Edit |
+| --- | --- |
+| Any text | `messages/fr.json`, `en.json` and `ar.json`, with the same keys in all three |
+| Phone, addresses, hours, social links | `data/company.ts` |
+| Car makes | `data/brands.ts`, with the logo in `public/assets/car-models/` |
+| Photos and videos | `data/gallery.ts`, with captions under `gallery.galleryItems` in `messages/` |
+| Team | `data/team.ts` |
+| Colours, sizes, spacing | The variables at the top of `app/globals.css` |
+| Site address | `SITE_URL` in `lib/seo/constants.ts` |
+| Share images | `public/og/`, 1200 × 630 px. Social networks cache by file name, so rename the file and update its path in `lib/seo/metadata.ts` |
+
+> [!IMPORTANT]
+> After changing `public/service-worker.js`, raise the number in `CACHE_VERSION` so that browsers drop their old copies.
+
+## Design system
+
+The look comes from the logo and the paint on both buildings: a white wall, a red stripe and a blue base.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `wall` | `#ffffff` | Page background |
+| `plaster` | `#f2f5f9` | Alternate sections |
+| `navy` | `#001c54` | Headings and drawings |
+| `paint` | `#1550b0` | Blue base, links, focus outline |
+| `stripe` | `#d5071a` | Main button and red stripe |
+| `ink` | `#0a1733` | Body text |
+| `muted` | `#475672` | Secondary text |
+
+- **Fonts:** Archivo, and Noto Kufi Arabic for Arabic, both hosted with the site
+- **Shapes:** 6 px corners, no shadows or gradients
+- **Motion:** only position, rotation and opacity, and never required to use the page
+
+## Deployment and security
+
+Every push to `main` is built and published by Netlify. Before pushing, run:
+
 ```bash
-# Create optimized production build
+npm run lint
 npm run build
-
-# Start local production runtime
-npm run start
 ```
 
----
+- A Content Security Policy and other security headers are set in `next.config.js`.
+- The site has no database, accounts or trackers.
+- The global 404 page uses `globalNotFound`, an experimental Next.js option. Check that page after every Next.js upgrade.
 
-## 🏢 Enterprise Contact & Locations
+## Contact
 
-| Location / Channel | Information | Direct Action |
-| :--- | :--- | :--- |
-| **Branch 1: Spare Parts & Engines** | Rue Ibn El Jazzar, Bhar Lazreg, La Marsa, Tunis 2046 | [Open in Google Maps](https://maps.app.goo.gl/Hrv1fa1jRtX3vc4y9) |
-| **Branch 2: Mechanical Workshop** | Rue Jaber Ibn Hayen, El Bahr, Tunis 2070 | [Open in Google Maps](https://maps.app.goo.gl/6d4xHMM6T7qcaji78) |
-| **Customer Support Phone** | `+216 24 270 888` | [Call Support](tel:+21624270888) |
-| **Direct WhatsApp Inquiries** | `+216 44 511 011` | [Chat on WhatsApp](https://wa.me/21644511011) |
-| **Official Email** | `malloukamotors21@gmail.com` | [Send Email](mailto:malloukamotors21@gmail.com) |
-| **LinkedIn Company** | `company/mallouka-motors` | [View LinkedIn](https://www.linkedin.com/company/mallouka-motors) |
-| **Facebook Official** | `@Mallouka.motors` | [View Facebook](https://www.facebook.com/Mallouka.motors) |
-| **Instagram Official** | `@Mallouka.motors` | [View Instagram](https://www.instagram.com/Mallouka.motors/) |
+|  | Shop: engines and parts | Mechanical workshop |
+| --- | --- | --- |
+| **Address** | Rue Ibn El Jazzar, Bhar Lazreg, La Marsa, Tunis 2046 | Rue Jaber Ibn Hayen, El Bahr, Tunis 2070 |
+| **Directions** | [Open the map](https://www.google.com/maps?cid=13034714754443133732) | [Open the map](https://www.google.com/maps?cid=2047429183524695198) |
 
----
+|  | Contact |
+| --- | --- |
+| **Phone** | [+216 24 270 888](tel:+21624270888) |
+| **WhatsApp** | [+216 44 511 011](https://wa.me/21644511011) |
+| **Email** | [malloukamotors21@gmail.com](mailto:malloukamotors21@gmail.com) |
+| **Hours** | Monday to Friday 8:30–17:30, Saturday 8:30–15:30, closed on Sunday |
+| **Social** | [Facebook](https://www.facebook.com/Mallouka.motors) · [Instagram](https://www.instagram.com/Mallouka.motors/) · [TikTok](https://www.tiktok.com/@allo.casse.auto.tn) · [LinkedIn](https://www.linkedin.com/company/mallouka-motors) |
 
-## 👤 Author & Credits
+## Author and rights
 
-This project was conceived, designed, and engineered exclusively by **Karim Feki** as the official digital flagship for **Mallouka Motors Entreprise**.
+Designed and developed by **Karim Feki**, who also created the Mallouka Motors brand identity and logo.
 
-| Avatar | Name | Role | Links |
-| :---: | :--- | :--- | :--- |
-| <img src="https://github.com/fekikarim.png" width="48" height="48" style="border-radius:50%"> | **Karim Feki** | Full Project Conception, End-to-End Development, Architecture, Corporate Branding & Logo Creation | [GitHub](https://github.com/fekikarim) • [LinkedIn](https://www.linkedin.com/in/karimfeki) • [Portfolio](https://karimfeki.is-a.dev) |
+[GitHub](https://github.com/fekikarim) · [LinkedIn](https://www.linkedin.com/in/karimfeki/) · [Portfolio](https://karimfeki.is-a.dev)
 
----
+Copyright © 2003–2026 Mallouka Motors (formerly Allo Casse Auto). All rights reserved. Car makes and logos belong to their respective owners.
 
-## 📄 License & Rights
-
-Copyright © 2003–2026 **Mallouka Motors** (formerly *Allo Casse Auto*). All rights reserved.  
-All brand trademarks, vehicle logos, and corporate emblems displayed on this platform are the registered intellectual property of their respective manufacturer OEM entities.
+<p align="center"><a href="#mallouka-motors">Back to top</a></p>
